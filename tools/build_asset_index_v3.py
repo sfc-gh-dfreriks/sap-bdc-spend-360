@@ -474,6 +474,14 @@ for b_, t_ in [
     ("Orders to Cash app. ", f"Manufacturing use case 09: {len(O2C_NAV)} pages from quote to cash over SAP (ECC, S/4HANA, BW or "
      "BDC per instance) plus Salesforce CPQ, carrier tracking, AR automation and bank statements, with OTIF, DSO, CEI, "
      "disputes and cash application, a public GitHub Pages demo and a full presales kit. See section 5.2."),
+    ("Shipments in Motion (Orders to Cash). ", f"A new page and data source: a real-time visibility feed (project44 / FourKites "
+     f"style) maps every shipment in transit with its GPS trail, coloured early, on time or delayed against the appointment. "
+     f"{OF['shipments']['kpis']['in_transit']} shipments are in transit on 30 Sep 2026, {OF['shipments']['kpis']['delayed']} of them "
+     "delayed. Covered by the semantic view, the Cortex agent and Ask Cortex. See section 5.2."),
+    ("Any ingestion tool, adaptive SAP metadata. ", "Both manufacturing apps read SAP data landed directly or by SAP SLT, Fivetran, "
+     "Qlik Replicate or another ELT tool, restored to the native shape and proven equal by a test. The SAP Metadata page shows how "
+     "metadata is collected per instance: live RFC only where the SAP JCo runtime is confirmed as permitted, else the dictionary "
+     "tables the ELT tool replicates, else a reference catalog."),
     ("Supplier Optimization. ", "A scenario model for supplier consolidation, 70 rule-based issues each with a Cortex-generated "
      "remedy, and a Cortex recommendation across the portfolio."),
     ("Pipeline in 3D. ", "Data Factory, 3D Sankey and Lineage Constellation views of the pipeline, in both the Multi-ERP app "
@@ -680,7 +688,8 @@ bullet(doc, f"screenshots/ ({len(list((MFG_KIT / 'screenshots').glob('*.png')))}
 page_break(doc)
 h2(doc, "5.2 Orders to Cash")
 band(doc, "Orders to Cash", "Quote to cash across SAP and non-SAP sources: order book and CPQ quotes, fulfillment and OTIF with "
-     "carrier delivered dates, billing, receivables and DSO, collections and disputes, cash application and Customer 360.", color)
+     "carrier delivered dates, shipments in motion on a live map, billing, receivables and DSO, collections and disputes, "
+     "cash application and Customer 360.", color)
 ok = OF["overview"]["kpis"]
 kpi_tiles(doc, [
     {"label": "Bookings", "value": m(ok["bookings"]), "note": f"{ok['lines']:,} order lines"},
