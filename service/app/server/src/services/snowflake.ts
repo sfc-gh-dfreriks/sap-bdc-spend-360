@@ -2,6 +2,16 @@ import snowflake from "snowflake-sdk";
 import fs from "node:fs";
 import path from "node:path";
 
+/** Usage watermark (same JSON QUERY_TAG as mfg-use-cases framework/tools/wc_tag.py): every session the Native App
+ *  service opens carries it, so usage is attributable in the consumer's QUERY_HISTORY. IDs only. */
+export const QUERY_TAG = JSON.stringify({
+  wm: "sf_solutions",
+  uc: "sap_spend_360",
+  v: process.env.WC_VERSION ?? "V1",
+  dep: process.env.WC_DEPLOYMENT_ID ?? "native_listing",
+  cmp: "app_server",
+});
+
 let connection: snowflake.Connection | null = null;
 let connectPromise: Promise<snowflake.Connection> | null = null;
 
@@ -110,7 +120,11 @@ function getConnection(): Promise<snowflake.Connection> {
         reject(err);
         return;
       }
-      ensureSession(conn)
+      // ALTER SESSION takes no binds, so the tag goes in as an escaped literal.
+      new Promise<void>((res, rej) =>
+        conn.execute({ sqlText: `ALTER SESSION SET QUERY_TAG = '${QUERY_TAG.replace(/\\/g, "\\\\").replace(/'/g, "\\'")}'`,
+          complete: (e) => (e ? rej(e) : res()) }))
+        .then(() => ensureSession(conn))
         .then(() => {
           connection = conn;
           resolve(conn);
