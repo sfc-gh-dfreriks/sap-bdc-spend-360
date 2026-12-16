@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Upgrade an already-installed Spend 360 Native App to a new patch (run once per region).
+Upgrade an already-installed Spend Native App to a new patch (run once per region).
 
 deploy_native_app.py handles the FIRST install (REGISTER VERSION v1, CREATE
 APPLICATION). This script ships a change on top of it:

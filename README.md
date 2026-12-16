@@ -1,4 +1,4 @@
-# SAP BDC Spend 360 — Spend Intelligence
+# SAP BDC Spend — Spend Intelligence
 
 A reference implementation showing how to turn **SAP Business Data Cloud (BDC)
 Standard Data Products** into a live, AI-powered **Spend Intelligence** app on

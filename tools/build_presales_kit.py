@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Build the SAP Spend 360 presales kit documents.
+"""Build the SAP Spend presales kit documents.
 
-Mirrors the People 360, Finance 360 and Sales 360 builders so the kits read as a set:
+Mirrors the People, Finance and Sales builders so the kits read as a set:
 
     00_START_HERE.docx               what is in the kit and which file to open
     01_Management_Summary.docx       customer-safe summary
@@ -49,7 +49,7 @@ from docx_kit import (  # noqa: E402
 KIT = pathlib.Path.home() / "Documents" / "SAP" / "Spend_360_Presales_Kit"
 FACTS_FILE = pathlib.Path("/tmp/spend_facts.json")
 DATE = date.today().strftime("%d %B %Y")
-NAME = "SAP Spend 360"
+NAME = "SAP Spend"
 
 PAGE_PURPOSE = {
     "Ask Cortex": "Any question, answered by Cortex from the app's live numbers",
@@ -163,7 +163,7 @@ def headline_rows(F):
 def build_start_here(F):
     doc = new_doc("Presales kit — start here", f"SAP Partnership Compass  ·  {DATE}  ·  Owner: Dave Freriks")
     body(doc,
-         "Spend 360 shows SAP procurement data working as spend analytics on Snowflake, "
+         "Spend shows SAP procurement data working as spend analytics on Snowflake, "
          "reached through SAP Business Data Cloud with zero copy. Spend by category and "
          "supplier, contract compliance, supplier risk, sustainability and a savings "
          "pipeline in one governed model, with a Cortex Agent over it. It installs as a "
@@ -197,9 +197,9 @@ def build_start_here(F):
 
     h1(doc, "The companion kits")
     body(doc,
-         "Sibling kits follow the same pattern on the same Compass page: Finance 360, Sales "
-         "360, People 360, Supply Chain 360 and Supply Chain Ontology. Spend pairs naturally "
-         "with Finance 360 (spend against P&L) and Supply Chain 360 (supplier quality "
+         "Sibling kits follow the same pattern on the same Compass page: Finance, Sales "
+         "360, People, Supply Chain and Supply Chain Ontology. Spend pairs naturally "
+         "with Finance (spend against P&L) and Supply Chain (supplier quality "
          "against supplier risk). Cloud ERP 360 joins Finance, Spend and People by company.")
     h1(doc, "Support")
     body(doc, f"Source and documentation: {F['repo']}. Questions: Dave Freriks.")
@@ -218,7 +218,7 @@ def build_management_summary(F):
          "contract, and which suppliers the business depends on. The data exists in SAP, "
          "but answering usually means an extract, a spreadsheet, and a week of cleanup — "
          "by which time the question has changed.")
-    h1(doc, "What Spend 360 does")
+    h1(doc, "What Spend does")
     for t in [
         "Reads SAP purchase-order and supplier data through SAP Business Data Cloud zero-copy shares — no extract, no second copy.",
         "Builds one governed spend model: category, supplier, company, buyer, plant and contract status on every PO line.",
@@ -301,7 +301,7 @@ PERSONAS = [
          ("Executive Dashboard", lambda F: "Switch the reporting currency: every PO line converts at its own PO-date ECB rate, not one period-end rate."),
          ("Savings Pipeline", lambda F: "Show status: identified versus realised. Realised is what finance counts."),
          ("Contract Compliance", lambda F: "Off-contract spend is where negotiated savings leak."),
-     ], "Pair with Finance 360 or Cloud ERP 360 to put spend next to the P&L by company."),
+     ], "Pair with Finance or Cloud ERP 360 to put spend next to the P&L by company."),
     ("Data architect", "How is this built, and could we run it on our data?",
      "BDC Sources & Lineage", [
          ("BDC Sources & Lineage", lambda F: "Show the path: SAP BDC data product to L1 view to gold table to semantic view to app."),
@@ -501,13 +501,13 @@ def build_setup(F):
         ["Account checked", f"{F['account']} ({F['region']})"],
     ], widths=[1.6, 5.1])
     callout(doc, "Agent location", f"The agent lives in the AGENTS schema — {F['agents'][0] if F['agents'] else '—'} — as in "
-                                   f"People 360, not ANALYTICS as in Supply Chain 360.")
+                                   f"People, not ANALYTICS as in Supply Chain.")
 
     h1(doc, "Related assets")
     table(doc, ["Asset", "Where"], [
-        ["Finance 360 kit", "Spend against the P&L — Compass"],
-        ["Supply Chain 360 kit", "Supplier quality alongside supplier risk — Compass"],
-        ["People 360 and Sales 360 kits", "Same pattern, other domains — Compass"],
+        ["Finance kit", "Spend against the P&L — Compass"],
+        ["Supply Chain kit", "Supplier quality alongside supplier risk — Compass"],
+        ["People and Sales kits", "Same pattern, other domains — Compass"],
         ["Cloud ERP 360", "Joins Finance, Spend and People by company"],
         ["Use cases", "docs/USE_CASES.md in the repo; SAP_BDC_360_Use_Case_Catalog.docx"],
     ], widths=[2.2, 4.5])

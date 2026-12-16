@@ -5,7 +5,7 @@
 
 CREATE OR REPLACE AGENT SAP_SPEND_360.AGENTS.SAP_SPEND_ANALYST
 WITH PROFILE='{"display_name":"SAP Spend Analyst"}'
-COMMENT='Natural-language analytics over SAP Spend 360 (spend by category/supplier, contract compliance, trends).'
+COMMENT='Natural-language analytics over SAP Spend (spend by category/supplier, contract compliance, trends).'
 FROM SPECIFICATION $$
 {
   "models": {

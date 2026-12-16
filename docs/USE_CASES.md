@@ -1,4 +1,4 @@
-# Use Cases — SAP BDC Spend 360
+# Use Cases — SAP BDC Spend
 
 > Procurement spend intelligence over SAP purchasing data products: categories, suppliers, contracts, risk, savings, ESG.
 

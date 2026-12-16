@@ -1,5 +1,5 @@
 -- =====================================================================
--- SAP Spend 360 Native App — SELF-CONTAINED setup script
+-- SAP Spend Native App — SELF-CONTAINED setup script
 -- Data is bundled in the package (SHARED_DATA). No consumer references.
 -- Powers the SAP_SPEND_360_ANALYTICS Spend Intelligence semantic view
 -- (the same model behind the account-level SAP_SPEND_ANALYST agent).
@@ -90,7 +90,7 @@ create or replace semantic view app_data.SAP_SPEND_360_ANALYTICS
 		SAVINGS.REALIZED_SAVINGS as SUM(CASE WHEN SAVINGS.SAVINGS_STATUS = 'Realized' THEN SAVINGS.ESTIMATED_SAVINGS ELSE 0 END) comment='Realized savings.',
 		SAVINGS.OPPORTUNITY_COUNT as COUNT(SAVINGS.OPP_ID) comment='Number of savings opportunities.'
 	)
-	comment='SAP Spend 360 Spend Intelligence: total spend, supplier risk & ESG, category taxonomy, savings pipeline.';
+	comment='SAP Spend Intelligence: total spend, supplier risk & ESG, category taxonomy, savings pipeline.';
 GRANT SELECT ON SEMANTIC VIEW app_data.SAP_SPEND_360_ANALYTICS TO APPLICATION ROLE app_public;
 
 DELETE FROM config.settings WHERE key = 'semantic_view';

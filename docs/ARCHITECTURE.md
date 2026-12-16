@@ -1,6 +1,6 @@
-# Architecture — SAP BDC Spend 360 (Spend Intelligence)
+# Architecture — SAP BDC Spend (Spend Intelligence)
 
-Spend 360 is built on a **medallion architecture** inside Snowflake, reading SAP
+Spend is built on a **medallion architecture** inside Snowflake, reading SAP
 procurement data via **SAP Business Data Cloud (BDC) zero-copy shares**, then
 enriching it into a **Spend Intelligence** model (supplier risk, ESG, category
 taxonomy, savings). No ETL, no copy, full SAP business context preserved.

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Bundle the 5 Spend 360 tables into the application package's SHARED_DATA schema
+Bundle the 5 Spend tables into the application package's SHARED_DATA schema
 so the Native App is self-contained (no consumer references).
 
 Modes:

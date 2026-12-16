@@ -62,7 +62,7 @@ export default function Sidebar({ activePage, onNavigate }: SidebarProps) {
     <aside className="fixed left-0 top-0 z-40 flex h-screen w-64 flex-col bg-gradient-to-b from-sf-dark to-sf-deeper text-white">
       <div className="flex flex-col gap-1.5 border-b border-white/10 px-5 py-4">
         <img src={`${import.meta.env.BASE_URL}snowflake_logo.svg`} alt="Snowflake" className="h-7 w-auto self-start" />
-        <span className="text-lg font-bold tracking-tight text-white">SAP BDC Spend 360</span>
+        <span className="text-lg font-bold tracking-tight text-white">SAP BDC Spend</span>
       </div>
       <nav className="flex-1 overflow-y-auto px-3 py-3">
         <ul className="space-y-0.5">

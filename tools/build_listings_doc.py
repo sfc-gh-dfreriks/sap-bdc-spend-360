@@ -42,12 +42,12 @@ for n in ORDER:
 
 doc = Document()
 setup_page(doc)
-for t, sz, b, c, a in (("SAP BDC 360 Demo Assets", 20, True, SAP_NAVY, 2),
+for t, sz, b, c, a in (("SAP BDC Demo Assets", 20, True, SAP_NAVY, 2),
                        ("Internal Marketplace listings — all three regions", 11.5, False, SNOW_BLUE, 2),
                        (f"Read live from each account on {dt.date.today():%d %B %Y}  ·  Owner: Dave Freriks", 9, False, GREY, 14)):
     p = doc.add_paragraph(); r = p.add_run(t); r.font.size = Pt(sz); r.font.bold = b; r.font.color.rgb = c
     p.paragraph_format.space_after = Pt(a)
-body(doc, "Every SAP BDC 360 demo is published to the Snowflake Internal Marketplace in three regions, as two "
+body(doc, "Every SAP BDC demo is published to the Snowflake Internal Marketplace in three regions, as two "
           "listings: the Native App (the full dashboard with its data bundled, nothing to set up) and a data "
           "share (the analytics tables, semantic view and Cortex Agent, to query from your own account or use "
           "in Snowflake Intelligence). The two manufacturing use cases, Multi-ERP Spend & Supplier Risk and "

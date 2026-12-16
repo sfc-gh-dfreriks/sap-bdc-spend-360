@@ -63,4 +63,4 @@ create or replace semantic view SAP_SPEND_360.SEMANTIC.SAP_SPEND_360_ANALYTICS
 		SAVINGS.REALIZED_SAVINGS as SUM(CASE WHEN SAVINGS.SAVINGS_STATUS = 'Realized' THEN SAVINGS.ESTIMATED_SAVINGS ELSE 0 END) comment='Realized savings.',
 		SAVINGS.OPPORTUNITY_COUNT as COUNT(SAVINGS.OPP_ID) comment='Number of savings opportunities.'
 	)
-	comment='SAP Spend 360 Spend Intelligence: total spend, supplier risk & ESG, category taxonomy, savings pipeline.';
+	comment='SAP Spend Intelligence: total spend, supplier risk & ESG, category taxonomy, savings pipeline.';

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Create a region-scoped ORGANIZATION LISTING for the Spend 360 Native App.
+Create a region-scoped ORGANIZATION LISTING for the Spend Native App.
 
 Organization listings (organization_profile INTERNAL) publish the app to all
 internal accounts in your org. Scoping access_regions to a SINGLE region avoids
@@ -23,7 +23,7 @@ from cryptography.hazmat.backends import default_backend
 PKG = "SPEND_360_PKG"
 LISTING = "SPEND_360_ORG"
 CONTACT = os.environ.get("LISTING_CONTACT", "you@example.com")
-DESC = ("Self-contained SAP Spend 360 Spend Intelligence dashboard (React + Express on Snowpark "
+DESC = ("Self-contained SAP Spend Intelligence dashboard (React + Express on Snowpark "
         "Container Services) with bundled spend, supplier-risk, ESG and savings data. Ask Cortex: "
         "every page has an 'Ask Cortex about <page>' button that sends the page's live numbers to "
         "Snowflake Cortex for a written analysis and recommended actions, plus an Ask Cortex page for "
@@ -45,7 +45,7 @@ def connect(conn_name, **kw):
 
 
 def create(target, region, wh):
-    manifest = f'''title: "SAP Spend 360"
+    manifest = f'''title: "SAP Spend"
 description: "{DESC}"
 organization_profile: "INTERNAL"
 organization_targets:

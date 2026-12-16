@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Extract every figure the Spend 360 deliverables quote, with its provenance.
+"""Extract every figure the Spend deliverables quote, with its provenance.
 
 Nothing in the kit, deck, docs or video is transcribed by hand. Each figure is
 pulled live from the account and stamped with the query that produced it, so a
 document cannot drift from what the platform contains.
 
-Mirrors tools/people_facts.py in sap-bdc-people-360. Spend 360 specifics:
+Mirrors tools/people_facts.py in sap-bdc-people-360. Spend specifics:
 
   1. Only ONE of the five DT_* objects in ANALYTICS is a dynamic table
      (DT_SPEND_360). DT_SUPPLIER_RISK, DT_CATEGORY_HIERARCHY,

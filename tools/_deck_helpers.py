@@ -1,4 +1,4 @@
-"""Layout helpers shared by the Spend 360 decks. Copied from the People 360 deck
+"""Layout helpers shared by the Spend decks. Copied from the People deck
 builder (lines 55-144) so the kits lay out identically; see that file for history."""
 import json
 import pathlib

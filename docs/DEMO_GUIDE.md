@@ -1,4 +1,4 @@
-# Demo Guide — SAP BDC Spend 360 (Spend Intelligence)
+# Demo Guide — SAP BDC Spend (Spend Intelligence)
 
 A ~10-minute flow showing how Snowflake × SAP Business Data Cloud turns SAP
 procurement data into a live, AI-powered **Spend Intelligence** app. Full deck

@@ -160,7 +160,7 @@ router.get("/api/lineage", async (_req, res) => {
     const p = (sapSystem: string, dataProduct: string, l0Object: string, l1Object: string, rows: unknown, usage: string) =>
       ({ sapSystem, dataProduct, l0Object, l1Object, rows, usage });
     res.json({
-      app: "SAP BDC Spend 360",
+      app: "SAP BDC Spend",
       database: "SAP_SPEND_360",
       sourceSystems: ["SAP S/4HANA — Sourcing & Procurement", "SAP Ariba"],
       summary:
@@ -186,7 +186,7 @@ router.get("/api/lineage", async (_req, res) => {
         { name: "L0 — Bronze (BDC Zero-Copy)", tone: "bronze", objects: ["SAP_BDC_DEMO_PURCHASE_ORDER", "SAP_BDC_DEMO_SUPPLIER", "SAP_BDC_DEMO_PURCHASE_CONTRACT"] },
         { name: "L1 — Silver (Passthrough Views)", tone: "silver", objects: ["SAP_BDC_L1.PURCHASE_ORDER_ITEM", "SAP_BDC_L1.SUPPLIER"] },
         { name: "L2 — Gold (Dynamic Table + Semantic View)", tone: "gold", objects: ["ANALYTICS.DT_SPEND_360", "ANALYTICS.DT_SUPPLIER_RISK", "ANALYTICS.DT_SAVINGS_OPPORTUNITY", "ANALYTICS.FX_RATES_DAILY", "SEMANTIC.SAP_SPEND_360_ANALYTICS"] },
-        { name: "AI + Application", tone: "ai", objects: ["AGENTS.SAP_SPEND_ANALYST (Cortex Agent)", "SAP BDC Spend 360 (React)"] },
+        { name: "AI + Application", tone: "ai", objects: ["AGENTS.SAP_SPEND_ANALYST (Cortex Agent)", "SAP BDC Spend (React)"] },
       ],
     });
   } catch (err) { res.status(500).json({ error: String(err) }); }

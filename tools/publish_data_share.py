@@ -33,9 +33,9 @@ PRODUCTS = {
     "spend": dict(
         db="SAP_SPEND_360", agent="SAP_SPEND_ANALYST", sv="SAP_SPEND_360_ANALYTICS",
         share="SAP_SPEND_360_SHARE", listing="SAP_BDC_SPEND_360_DEMO",
-        title="SAP BDC Spend 360 Demo", featured="DT_SPEND_360",
+        title="SAP BDC Spend Demo", featured="DT_SPEND_360",
         description=(
-            "SAP Spend 360 turns SAP procurement data into spend intelligence on Snowflake. Purchase "
+            "SAP Spend turns SAP procurement data into spend intelligence on Snowflake. Purchase "
             "orders and suppliers arrive from SAP Business Data Cloud with zero copy, and the analytics "
             "layer adds supplier risk, ESG and diversity, a category taxonomy and a savings pipeline. "
             "Subscribers receive the spend fact (3,000 PO lines across three companies buying in USD, "
@@ -48,9 +48,9 @@ PRODUCTS = {
     "people": dict(
         db="SAP_PEOPLE_360", agent="SAP_PEOPLE_ANALYST", sv="SAP_PEOPLE_360_ANALYTICS",
         share="SAP_PEOPLE_360_SHARE", listing="SAP_BDC_PEOPLE_360_DEMO",
-        title="SAP BDC People 360 Demo", featured="DT_WORKFORCE_360",
+        title="SAP BDC People Demo", featured="DT_WORKFORCE_360",
         description=(
-            "SAP People 360 turns SAP SuccessFactors workforce data into governed HR analytics on "
+            "SAP People turns SAP SuccessFactors workforce data into governed HR analytics on "
             "Snowflake, reached through SAP Business Data Cloud with zero copy. Subscribers receive the "
             "workforce table (headcount, attrition, compensation, diversity, tenure and org structure) "
             "plus performance, learning and recruiting tables.\n\nThe listing also includes a governed "
@@ -61,9 +61,9 @@ PRODUCTS = {
     "wc": dict(
         db="SAP_WORKING_CAPITAL_360", agent="SAP_WORKING_CAPITAL_ANALYST", sv="SAP_WORKING_CAPITAL_360_ANALYTICS",
         share="SAP_WORKING_CAPITAL_360_SHARE", listing="SAP_BDC_WORKING_CAPITAL_360_DEMO",
-        title="SAP BDC Working Capital 360 Demo", featured="DT_WC_MONTHLY_KPI",
+        title="SAP BDC Working Capital Demo", featured="DT_WC_MONTHLY_KPI",
         description=(
-            "SAP Working Capital 360 turns SAP receivables, payables, inventory and bank data into "
+            "SAP Working Capital turns SAP receivables, payables, inventory and bank data into "
             "working-capital intelligence on Snowflake, reached through SAP Business Data Cloud with zero "
             "copy. Subscribers receive AR and AP open items, monthly inventory, weekly bank balances, "
             "monthly flows, a cash forecast and monthly DSO, DPO, DIO and cash-conversion-cycle KPIs, "

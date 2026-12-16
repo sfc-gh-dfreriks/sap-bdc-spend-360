@@ -1,6 +1,6 @@
-# SAP Spend 360 — Spend Intelligence
+# SAP Spend — Spend Intelligence
 
-A self-contained Snowflake Native App that runs the **SAP BDC Spend 360**
+A self-contained Snowflake Native App that runs the **SAP BDC Spend**
 Spend Intelligence dashboard (React + Express) on Snowpark Container Services.
 
 ## What's inside

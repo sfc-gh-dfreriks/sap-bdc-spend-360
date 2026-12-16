@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the SAP BDC 360 demo asset index, V2: the V1 index plus dashboard
+"""Build the SAP BDC demo asset index, V2: the V1 index plus dashboard
 screenshots, headline KPIs, page inventories, use cases and the data/AI stack.
 
 Inputs, all read live beforehand:
@@ -46,29 +46,29 @@ REG = [("dfreriksdemo", "US West (Oregon)"), ("dfreriks_eu_demo", "EU (Frankfurt
 
 # key, title, blurb, asset repo, public repo, local app dir, ports, app, listings, kit dir
 P = [
-    ("finance", "SAP Finance 360", "GL, cost and profit centres, AP/AR and period analysis on SAP finance data.",
+    ("finance", "SAP Finance", "GL, cost and profit centres, AP/AR and period analysis on SAP finance data.",
      "sap-bdc-finance-360", "finance-360-public", "finance_dashboard_react", "3002 / 5175",
      "FINANCE_360_APP", ["FINANCE_360_ORG", "SAP_BDC_FINANCE_360_DEMO"], "Finance_360_Presales_Kit"),
-    ("sales", "SAP Sales 360", "Pipeline, funnel, customer health, products, leaderboard and forecast.",
+    ("sales", "SAP Sales", "Pipeline, funnel, customer health, products, leaderboard and forecast.",
      "sap-bdc-sales-360", "sales-360-public", "sales_360_react", "3003 / 5176",
      "SALES_360_APP", ["SALES_360_ORG", "SAP_BDC_SALES_360_DEMO"], "Sales_360_Presales_Kit"),
-    ("supply", "SAP Supply Chain 360", "Production orders, inventory, deliveries, supplier quality and work centres.",
+    ("supply", "SAP Supply Chain", "Production orders, inventory, deliveries, supplier quality and work centres.",
      "sap-bdc-supply-chain-360", "supply-chain-360-public", "../SAP-Qlikstarts/supply_chain_dashboard_react",
      "3001 / 5174", "SUPPLY_CHAIN_360_APP", ["SUPPLY_CHAIN_360_ORG", "SAP_BDC_SUPPLY_CHAIN_360"],
      "Supply_Chain_360_Presales_Kit"),
     ("ontology", "SAP Supply Chain Ontology", "Ontology layer over supply chain data: classes, relations, knowledge graph and disruption scenarios.",
      "supply-chain-ontology", "supply-chain-ontology", "supply_chain_ontology_react", "3009 / 5179",
      None, [], "Supply_Chain_Ontology_Presales_Kit"),
-    ("people", "SAP People 360", "Headcount, attrition, compensation, diversity, performance, learning and recruiting, plus an HR onboarding scenario: live web sourcing for a backordered laptop and a simulated SuccessFactors write-back.",
+    ("people", "SAP People", "Headcount, attrition, compensation, diversity, performance, learning and recruiting, plus an HR onboarding scenario: live web sourcing for a backordered laptop and a simulated SuccessFactors write-back.",
      "sap-bdc-people-360", "people-360-public", "people_360_react", "3006 / 5180",
      "PEOPLE_360_APP", ["PEOPLE_360_ORG", "SAP_BDC_PEOPLE_360_DEMO"], "People_360_Presales_Kit"),
-    ("spend", "SAP Spend 360", "Spend by category and supplier, contract compliance, supplier risk, ESG and savings, with currency conversion.",
+    ("spend", "SAP Spend", "Spend by category and supplier, contract compliance, supplier risk, ESG and savings, with currency conversion.",
      "sap-bdc-spend-360", "spend-360-public", "spend_360_react", "3007 / 5181",
      "SPEND_360_APP", ["SPEND_360_ORG", "SAP_BDC_SPEND_360_DEMO"], "Spend_360_Presales_Kit"),
-    ("wc", "SAP Working Capital 360", "Receivables, payables and inventory working capital: DSO, DPO, DIO and cash conversion.",
+    ("wc", "SAP Working Capital", "Receivables, payables and inventory working capital: DSO, DPO, DIO and cash conversion.",
      "sap-bdc-working-capital-360", "working-capital-360-public", "working_capital_360_react", "3010 / 5185",
      "WORKING_CAPITAL_360_APP", ["WORKING_CAPITAL_360_ORG", "SAP_BDC_WORKING_CAPITAL_360_DEMO"], "Working_Capital_360_Presales_Kit"),
-    ("enterprise", "SAP Enterprise Ontology", "Master ontology over the six 360 apps: golden-record crosswalk, customer and supplier 360, "
+    ("enterprise", "SAP Enterprise Ontology", "Master ontology over the six SAP BDC apps: golden-record crosswalk, customer and supplier 360, "
      "knowledge graph, and a scenario engine for supplier failure, plant outage, customer default, FX, payment terms and workforce.",
      "enterprise-ontology", "enterprise-ontology", "enterprise_ontology_react", "3011 / 5186",
      None, [], "Enterprise_Ontology_Presales_Kit"),
@@ -89,7 +89,7 @@ STACK = {
                "Shipping Point, Storage Location, Project/WBS, Supplier Quality, supply-chain nodes and flows",
                "SAP_SUPPLY_CHAIN.ANALYTICS.SAP_SUPPLY_CHAIN_360", "SAP_SUPPLY_CHAIN.ANALYTICS.SAP_SC360_ANALYST_AGENT"),
     "ontology": ("The SAP BDC supply-chain catalog slice (36 data products, 338 CDS entities) mapped to 15 ontology classes "
-                 "over the Supply Chain 360 data",
+                 "over the Supply Chain data",
                  "3 semantic views in SAP_SUPPLY_CHAIN.ONTOLOGY", "SAP_SUPPLY_CHAIN.ONTOLOGY.SUPPLY_CHAIN_AGENT"),
     "people": ("SAP SuccessFactors Core Workforce standard data product (COREWORKFORCE_STANDARDFIELDS)",
                "SAP_PEOPLE_360.SEMANTIC.SAP_PEOPLE_360_ANALYTICS", "SAP_PEOPLE_360.AGENTS.SAP_PEOPLE_ANALYST"),
@@ -101,9 +101,9 @@ STACK = {
            "SAP_WORKING_CAPITAL_360.SEMANTIC.SAP_WORKING_CAPITAL_360_ANALYTICS",
            "SAP_WORKING_CAPITAL_360.AGENTS.SAP_WORKING_CAPITAL_ANALYST"),
     "enterprise": ("No SAP sources of its own: an ontology (CORE ONT_*/KG_*) and golden-record crosswalk (XWALK) over the "
-                   "Finance, Sales, People, Spend, Working Capital and Supply Chain 360 layers, with SCENARIO views over Supply Chain 360",
+                   "Finance, Sales, People, Spend, Working Capital and Supply Chain layers, with SCENARIO views over Supply Chain",
                    "SAP_ENTERPRISE_ONTOLOGY.SEMANTIC.SAP_ENTERPRISE_360", "SAP_ENTERPRISE_ONTOLOGY.AGENTS.SAP_ENTERPRISE_ANALYST"),
-    "erp": ("No sources of its own: joins the Finance 360, Spend 360 and People 360 analytics layers by company",
+    "erp": ("No sources of its own: joins the Finance, Spend and People analytics layers by company",
             "SAP_ERP_360.SEMANTIC.SAP_ERP_360_ANALYTICS", "SAP_ERP_360.AGENTS.SAP_ERP_ANALYST"),
 }
 
@@ -241,7 +241,7 @@ def page_break(doc):
 
 def footer(doc):
     p = doc.sections[0].footer.paragraphs[0]; p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    run(p, "SAP BDC 360 Demo Portfolio · Asset Index V2 · page ", 8, False, GREY)
+    run(p, "SAP BDC Demo Portfolio · Asset Index V2 · page ", 8, False, GREY)
     r = p.add_run(); r.font.size = Pt(8)
     for kind, text in (("begin", None), (None, "PAGE"), ("end", None)):
         if kind:
@@ -336,7 +336,7 @@ n_pages = sum(len(PF.get(k, {}).get("nav", [])) for k, *_ in P)
 # cover
 cov = doc.add_table(rows=1, cols=1); no_borders(cov)
 c = cov.rows[0].cells[0]; shade(c, NAVY_HEX); cell_margins(c, 14)
-run(c.paragraphs[0], "SAP BDC 360 Demo Portfolio", 26, True, RGBColor(0xFF, 0xFF, 0xFF))
+run(c.paragraphs[0], "SAP BDC Demo Portfolio", 26, True, RGBColor(0xFF, 0xFF, 0xFF))
 run(c.add_paragraph(), "Asset Index · V2", 14, False, SNOW_BLUE)
 run(c.add_paragraph(), "Every demo, what is inside it, what it shows, and where to find it: repositories, public sites, "
     "Native Apps, Marketplace listings and presales kits", 10, False, RGBColor(0xE6, 0xEE, 0xF4))
@@ -526,9 +526,9 @@ link_table(doc, ["Item", "Location", "Purpose"], [
     ["SAP BDC data products", ("url", GH + "sap-bdc-data-products", GH + "sap-bdc-data-products"), "Data product catalog and CSN"],
     ["SAP BDC CDC", ("url", GH + "sap-bdc-cdc", GH + "sap-bdc-cdc"), "CDC recommendation for BDC shares"],
     ["SAP BDC MCP server", ("url", GH + "sap-bdc-snowflake-mcp-server", GH + "sap-bdc-snowflake-mcp-server"), "MCP tools for BDC Connect on Snowflake"],
-    ["Use case catalog", str(HOME / "Downloads/SAP_BDC_360_Use_Case_Catalog.docx"), "Use cases across the 360 apps"],
+    ["Use case catalog", str(HOME / "Downloads/SAP_BDC_360_Use_Case_Catalog.docx"), "Use cases across the SAP BDC apps"],
     ["Marketplace listing index", str(HOME / "Downloads/SAP_BDC_360_Marketplace_Listings.docx"), "Listings in all three regions"],
-    ["Skill: sap-bdc-360-app-lifecycle", "~/.snowflake/cortex/skills/sap-bdc-360-app-lifecycle", "Build, ship, publish and kit a 360 app"],
+    ["Skill: sap-bdc-360-app-lifecycle", "~/.snowflake/cortex/skills/sap-bdc-360-app-lifecycle", "Build, ship, publish and kit a SAP BDC app"],
     ["Skill: launch_core_apps", "~/.snowflake/cortex/skills/launch_core_apps", "Start every local app on its port"],
     ["Skill: provision-360-access", "~/.snowflake/cortex/skills/provision-360-access", "Give a user access to a 360 Native App"],
 ], widths=[1.8, 3.3, 1.8])

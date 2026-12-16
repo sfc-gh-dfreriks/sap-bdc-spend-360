@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the SAP Spend 360 presales decks on the SAP branded template.
+"""Build the SAP Spend presales decks on the SAP branded template.
 
     00_Presales_Overview.pptx  ten slides: problem, architecture, app, agent, regions, ask
     SAP_Spend_360_Demo.pptx    screenshot-led walkthrough of every page
@@ -51,7 +51,7 @@ def us(f):
 
 def cover(prs, f, subtitle):
     s = prs.slides.add_slide(prs.slide_layouts[13])
-    set_ph(s, 3, "SAP SPEND 360")
+    set_ph(s, 3, "SAP SPEND")
     set_ph(s, 0, "SAP procurement data as governed spend intelligence")
     set_ph(s, 2, f"{subtitle} · verified {f['verified_on']}")
     return s
@@ -96,7 +96,7 @@ def o03_pattern(prs, f):
         ("L1", f"SAP BDC L1 · {len(f['l1_objects'])} views", "Typed, renamed projections over the shares", SF_BLUE),
         ("L2", f"Analytics — {len(f['analytics_objects'])} tables, {f['analytics_rows']:,} rows",
          f"Spend fact plus {len(f['enrichment_tables'])} enrichment tables (risk, ESG, taxonomy, savings)", SF_BLUE),
-        ("SEM", "SAP Spend 360 Analytics semantic view",
+        ("SEM", "SAP Spend Analytics semantic view",
          f"{sv['tables']} tables · {sv['dimensions']} dimensions · {sv['metrics']} metrics", VIOLET),
         ("AI", "SAP Spend Analyst agent", "Cortex Agent in Snowflake Intelligence, and Ask Cortex inside the app", VIOLET),
         ("APP", f"Native App — {f['app_page_count']} pages", "React + Express, data bundled, nothing to configure", DK2),

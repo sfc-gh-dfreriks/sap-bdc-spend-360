@@ -2,8 +2,8 @@ manifest_version: 2
 
 version:
   name: v1
-  label: "Spend 360 v1 (self-contained)"
-  comment: "SAP Spend 360 Spend Intelligence dashboard (React + Express on SPCS) with bundled data and the SAP_SPEND_360_ANALYTICS Cortex Analyst semantic view."
+  label: "Spend v1 (self-contained)"
+  comment: "SAP Spend Intelligence dashboard (React + Express on SPCS) with bundled data and the SAP_SPEND_360_ANALYTICS Cortex Analyst semantic view."
 
 configuration:
   log_level: INFO

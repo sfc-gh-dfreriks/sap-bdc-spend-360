@@ -72,8 +72,8 @@ def set_text(shape, *texts):
 CONTENT = {
     1: ({0: ["Demo Guide & the Snowflake × SAP Business Data Cloud story"],
          1: ["Dave Freriks  |  Sales Engineering"],
-         2: ["SAP SPEND 360\vON SNOWFLAKE"]},
-        "Welcome. Today I'm showing SAP Spend 360, a Snowflake Native App built on SAP Business Data "
+         2: ["SAP SPEND\vON SNOWFLAKE"]},
+        "Welcome. Today I'm showing SAP Spend, a Snowflake Native App built on SAP Business Data "
         "Cloud procurement data. It mirrors SAP Spend Intelligence. The story: the CPO asks where our "
         "money goes, and how much of it escapes our contracts."),
     2: ({0: ["Why Snowflake + SAP Business Data Cloud"],
@@ -86,7 +86,7 @@ CONTENT = {
          6: ["Two platforms, one governed data foundation"]},
         "Set up the problem. Spend sits in three companies and three currencies, and risk and ESG data "
         "sit outside SAP. BDC shares the SAP side zero-copy; Snowflake joins the rest."),
-    3: ({0: ["What Is Spend 360?"],
+    3: ({0: ["What Is Spend?"],
          1: [f"{F['app_page_count']} pages: spend, suppliers, risk, ESG, savings and contracts, in USD, EUR or JPY."],
          2: ["A Cortex Agent answers plain-English questions over a governed semantic view."],
          3: ["Runs on SPCS with data, semantic view and UI bundled; nothing leaves Snowflake."],
@@ -104,7 +104,7 @@ CONTENT = {
          8: ["From SAP data product to a shareable AI app"]},
         "Walk the three steps: zero-copy in, enriched into a Spend Intelligence model, packaged as a "
         "one-click app. Each PO line converts at the ECB rate on its PO date."),
-    5: ({0: ["DEMOING SPEND 360", "THE 10-MINUTE FLOW"]},
+    5: ({0: ["DEMOING SPEND", "THE 10-MINUTE FLOW"]},
         "Transition: 'Let me show you the app. The CPO wants to know where the money goes and how much "
         "of it is off contract.'"),
     6: ({0: ["The Demo Flow"],
@@ -161,7 +161,7 @@ CONTENT = {
          f"Make it concrete: zero pipelines, three regions, three currencies, and USD {OFF_M:.2f}M of "
          "off-contract spend surfaced."),
     12: ({21: ["One App. Three Regions. Zero Rework."]},
-         "Spend 360 is live in US West (Oregon), EU (Frankfurt) and APAC (Sydney) as "
+         "Spend is live in US West (Oregon), EU (Frankfurt) and APAC (Sydney) as "
          f"{F['app_listing']}, V1.1 in every region. Each region is its own governed install."),
     13: ({0: ["Demo Do’s and Don’ts"],
           1: ["Lead with the CPO question. Show the app already has data. Switch currency once to prove "
@@ -180,7 +180,7 @@ CONTENT = {
           5: ["Take the story forward"]},
          f"Close with a clear ask per audience. Public demo: {F['public_url']}"),
     15: ({}, f"Thank the audience. Share the listing {F['app_listing']} (role SPEND_360_APP_USERS) so "
-             "they can install Spend 360."),
+             "they can install Spend."),
 }
 
 SHOT_SLIDES = [
