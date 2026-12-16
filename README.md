@@ -12,7 +12,7 @@ ESG/diversity, category taxonomy, and savings.
 ## Links
 | | |
 |---|---|
-| Public demo (no login, static snapshot) | https://sfc-gh-dfreriks.github.io/spend-360-public/ |
+| Public demo (no login, static snapshot) | https://sfc-gh-dfreriks.github.io/sap-bdc-spend-public/ |
 | Source (this repo) | https://github.com/sfc-gh-dfreriks/sap-bdc-spend-360 |
 | Native App listing | `ORGDATACLOUD$INTERNAL$SPEND_360_ORG` on the Internal Marketplace (US, EU, APAC) |
 | Use cases | [`docs/USE_CASES.md`](docs/USE_CASES.md) |

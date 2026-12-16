@@ -40,7 +40,7 @@ DB = "SAP_SPEND_360"
 A = f"{DB}.ANALYTICS"
 OUT = pathlib.Path("/tmp/spend_facts.json")
 REPO = "https://github.com/sfc-gh-dfreriks/sap-bdc-spend-360"
-PUBLIC_URL = "https://sfc-gh-dfreriks.github.io/spend-360-public/"
+PUBLIC_URL = "https://sfc-gh-dfreriks.github.io/sap-bdc-spend-public/"
 APP_LISTING = "ORGDATACLOUD$INTERNAL$SPEND_360_ORG"
 NATIVE_APP = "SPEND_360_APP"
 
